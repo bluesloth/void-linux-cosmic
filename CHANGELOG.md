@@ -63,6 +63,13 @@ Tracking upstream COSMIC **`epoch-1.12.0`**.
   component `Cargo.lock` files, and the carried-patch table now covers every
   carried patch (including the previously unlisted applets/comp/greeter/session
   patches) and records the two 1.12.0 drops.
+- Build fixes from the 1.12.0 rebuild: added `libzstd-devel`/`libzstd` to
+  `cosmic-settings`, `cosmic-store`, and `cosmic-store-flatpak` (Void's Rust
+  helper forces `ZSTD_SYS_USE_PKG_CONFIG=1`), added `libidn2-devel` to both
+  store variants for `flatpak.pc`, and fixed `tools/build-and-stage.sh` to run
+  `xbps-src pkg` once per requested target.
+- All 33 packages rebuilt at `1.12.0_1` (with `pop-launcher` at `1.2.7_1`) and
+  published to the signed x86_64 repository.
 
 ## epoch-1.11.0-r12 — 2026-11-19
 

@@ -56,7 +56,11 @@ set -- ${*:-cosmic-desktop-full}
 cd "$XBPS_DISTDIR"
 export XBPS_ALLOW_RESTRICTED=${XBPS_ALLOW_RESTRICTED:-yes}
 printf 'building: %s\n' "$*"
-./xbps-src pkg "$@"
+# xbps-src pkg takes one target at a time; build each requested package.
+for pkg in "$@"; do
+	printf '==> %s\n' "$pkg"
+	./xbps-src pkg "$pkg"
+done
 
 cat <<EOF
 
