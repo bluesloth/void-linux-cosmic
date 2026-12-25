@@ -1,7 +1,10 @@
 Upstream's default app-list favorites pins com.system76.CosmicStore,
-which isn't packaged here (Pop!_OS's App Store isn't part of this
-Void build). Drop it from the default favorites so the panel doesn't
-ship a launcher entry for an application that doesn't exist.
+but neither desktop meta-package installs the store: in this repository
+cosmic-store is an optional package (with cosmic-store-flatpak as its
+flatpak-dependency variant). Drop it from the default favorites so a
+default install doesn't ship a launcher entry for an application that
+isn't installed. Re-checked against epoch-1.12.0 (2026-12-25): upstream
+favorites are unchanged.
 
 --- a/cosmic-app-list/data/default_schema/com.system76.CosmicAppList/v1/favorites	2025-06-29 23:24:55.816003731 +0200
 +++ b/cosmic-app-list/data/default_schema/com.system76.CosmicAppList/v1/favorites	2025-06-29 23:26:40.945873293 +0200

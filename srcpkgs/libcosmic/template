@@ -1,6 +1,6 @@
 # Template file for 'libcosmic'
 pkgname=libcosmic
-version=1.11.0
+version=1.12.0
 revision=1
 archs="x86_64* i686"
 build_style=cargo-gitmodules
@@ -12,8 +12,8 @@ short_desc="COSMIC GUI library"
 maintainer="Void Cosmic <noreply@github.com>"
 license="GPL-3.0-only, MPL-2.0"
 homepage="https://github.com/pop-os/libcosmic"
-distfiles="https://github.com/pop-os/libcosmic/archive/430f3d48a97d8779f9c1985473912e594ccca1ae.tar.gz"
-checksum=3e53163e2c1d92ea2403ec25f3d377539c542badab9d02e8adbc3efd7b9a02cb
+distfiles="https://github.com/pop-os/libcosmic/archive/be7937d5c2495d002311709d0e68c3f8f845265a.tar.gz"
+checksum=c056e4aa175fc49519bb8fed6fb697c9ff07133953e0aa91e3590fdf03e03112
 
 do_install() {
 	# libcosmic's justfile is dev-tooling only (check/clean/doc) since 1.9;

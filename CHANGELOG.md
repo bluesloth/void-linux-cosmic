@@ -23,6 +23,47 @@ Tracking a new upstream epoch is `tools/sync-upstream.sh`; see
 `docs/UPSTREAM.md` for the full release procedure and the special cases
 (commit-pinned `libcosmic`, `pop-launcher`'s own version, the meta packages).
 
+## epoch-1.12.0 — 2026-12-25
+
+Tracking upstream COSMIC **`epoch-1.12.0`**.
+
+### Changes
+
+- All epoch-tracking templates repinned to `epoch-1.12.0` by
+  `tools/sync-upstream.sh --apply`, with refreshed checksums and a regenerated
+  `PINS.md`.
+- `libcosmic` advanced manually to commit
+  `be7937d5c2495d002311709d0e68c3f8f845265a` (version `1.12.0`, checksum
+  `c056e4aa175fc49519bb8fed6fb697c9ff07133953e0aa91e3590fdf03e03112`).
+  The aggregate repository no longer tracks libcosmic as a submodule; the
+  revision is derived from the component `Cargo.lock` files (`cosmic-comp` lags
+  one ancestor commit). See `docs/UPSTREAM.md`.
+- Patch audit against the `epoch-1.12.0` trees:
+  - Dropped `cosmic-settings/patches/fix-default-theme-schema-v2.patch`:
+    upstream 1.12.0 ships the v2 `list_button` schema files and the updated
+    Dark/Light palette defaults.
+  - Dropped `cosmic-store/patches/fix-system-appstream-refresh.patch`: upstream
+    1.12.0 passes the real remote name to `update_appstream_sync()` and skips
+    disabled remotes.
+  - Kept and re-verified all remaining carried patches (applets, comp,
+    greeter, session, store). The `remove_cosmic_store.patch` header now states
+    that `cosmic-store` is optional (not installed by either metapackage)
+    rather than unpackaged; the favorites list itself is unchanged upstream.
+- `cosmic-store` and `cosmic-store-flatpak`: custom `files/Cargo.toml` synced
+  to upstream 1.12.0's dependency and feature graph (`zbus` 6,
+  `cosmic-login1-zbus`, `cosmic-launch`/desktop features, `dirs` 7,
+  `zstd` 0.14.3, tokio `fs`/`sync`) while keeping the local `xbps = []`
+  feature and flatpak opt-in default. `cosmic-store-flatpak` now carries copies
+  of the same three store patches plus the complete mirrored `files/` set
+  (adding the missing system-flatpak helper and policy actions, shared notifier
+  source, and flatpakrepo install), matching `cosmic-store`. Combined patched
+  sources were compile-checked against 1.12.0 with `cargo check --locked
+  --features xbps,flatpak`.
+- `docs/UPSTREAM.md`: epoch references updated, libcosmic bump steps now read
+  component `Cargo.lock` files, and the carried-patch table now covers every
+  carried patch (including the previously unlisted applets/comp/greeter/session
+  patches) and records the two 1.12.0 drops.
+
 ## epoch-1.11.0-r12 — 2026-11-19
 
 Store release: Add now works at the same scope as Remove. Only `cosmic-store`

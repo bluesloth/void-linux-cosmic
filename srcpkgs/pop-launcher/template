@@ -13,8 +13,8 @@ short_desc="Launcher service providing search plugins for the COSMIC desktop"
 maintainer="Void Cosmic <noreply@github.com>"
 license="MPL-2.0"
 homepage="https://github.com/pop-os/launcher"
-distfiles="https://github.com/pop-os/launcher/archive/refs/tags/epoch-1.11.0.tar.gz"
-checksum=5c36c3304c48c047b5b6a1ae645f0ceb44447aec82db862fb93be6184af3fdc7
+distfiles="https://github.com/pop-os/launcher/archive/refs/tags/epoch-1.12.0.tar.gz"
+checksum=2d3a8d31b374db5661062623bc86d64ea9b09d28aff65f8f4cd71f44dd74c941
 
 do_install() {
 	just rootdir="${DESTDIR}" target-dir="target/${RUST_TARGET}/release" install

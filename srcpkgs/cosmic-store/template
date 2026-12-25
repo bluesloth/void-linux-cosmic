@@ -1,23 +1,9 @@
 # Template file for 'cosmic-store'
 pkgname=cosmic-store
-version=1.11.0
-revision=15
+version=1.12.0
+revision=1
 #
 # Carried patches (see docs/UPSTREAM.md "Carried patches"):
-#   patches/zz-add-system-flatpak.patch
-#     Makes Add symmetric with Remove for the two recommended sources:
-#     they are system-scope, and the root-only helper adds them from the
-#     .flatpakrepo files installed under /usr/share/cosmic-store/flatpakrepo/
-#     (allowlisted names only). Custom imports stay user-scope/unprivileged.
-#     Requires the sixth polkit action (argv1="add").
-#   patches/system-flatpak-remote.patch
-#     Manage repositories only tracked user-scope Flatpak sources, so the
-#     system-wide Flathub the installer provisions kept showing "Add". The
-#     patch detects system-scope caches, marks those sources enabled and
-#     routes their Remove through the FlatpakSystem backend. That backend
-#     spawns files/cosmic-store-flatpak-remote through pkexec (auth_admin)
-#     because /var/lib/flatpak is not writable by the user. The helper body
-#     and its polkit action are installed by do_install().
 #   patches/add-update-notifier.patch
 #     Background update notification (`cosmic-store --notifier`, autostarted
 #     from /etc/xdg/autostart): adds `--notifier`/`--updates` to the CLI, the
@@ -25,13 +11,24 @@ revision=15
 #     body itself is copied from files/notifier.rs. Re-check on the next epoch
 #     bump: if upstream grows a native update notifier for the xbps backend,
 #     drop both halves.
-#   patches/fix-system-appstream-refresh.patch
-#   AppStream refresh for system flatpak remotes is broken upstream
-#   (passes the "<name> (system)" cache source id as a flatpak remote
-#   name; f"Remote \"... (system)\" not found"). Confirmed still needed
-#   against epoch-1.10.0. On the next epoch bump, check whether upstream
-#   fixed the update call (or dropped the suffix) BEFORE dropping this
-#   patch -- see docs/UPSTREAM.md "Carried patches".
+#   patches/system-flatpak-remote.patch
+#     Manage repositories only tracked user-scope Flatpak sources, so the
+#     system-wide Flathub the installer provisions kept showing "Add". The
+#     patch detects system-scope caches, marks those sources enabled and
+#     routes their Remove through the FlatpakSystem backend. That backend
+#     spawns files/cosmic-store-flatpak-remote through pkexec (auth_admin)
+#     because /var/lib/flatpak is not writable by the user. The helper body
+#     and its polkit actions are installed by do_install().
+#   patches/zz-add-system-flatpak.patch
+#     Makes Add symmetric with Remove for the two recommended sources:
+#     they are system-scope, and the root-only helper adds them from the
+#     .flatpakrepo files installed under /usr/share/cosmic-store/flatpakrepo/
+#     (allowlisted names only). Custom imports stay user-scope/unprivileged.
+#     Requires the sixth polkit action (argv1="add").
+#
+# Dropped at epoch-1.12.0: patches/fix-system-appstream-refresh.patch.
+# Upstream now passes the remote name to update_appstream_sync() and skips
+# disabled remotes.
 archs="x86_64*"
 build_style=cargo
 configure_args="--features xbps,flatpak"
@@ -44,10 +41,11 @@ maintainer="Void Cosmic <noreply@github.com>"
 license="GPL-3.0-only"
 homepage="https://github.com/pop-os/cosmic-store"
 distfiles="https://github.com/pop-os/cosmic-store/archive/refs/tags/epoch-${version}.tar.gz"
-checksum=d8c95307e4a865ab4681a0be86fea98f82fb052ecc7bcea98fad2b8165c34e83
+checksum=edacee33e7a0e9d111fc9d200048c044fbfe37676434e90c6330ef32ec967252
 
 do_patch() {
-	# Copy our modified files directly (no patches needed)
+	# Copy our modified files directly (the carried patches in patches/
+	# are applied by xbps-src's patch hook after this runs).
 	cp ${FILESDIR}/Cargo.toml ${wrksrc}/Cargo.toml
 	cp ${FILESDIR}/mod.rs ${wrksrc}/src/backend/mod.rs
 	cp ${FILESDIR}/xbps.rs ${wrksrc}/src/backend/xbps.rs

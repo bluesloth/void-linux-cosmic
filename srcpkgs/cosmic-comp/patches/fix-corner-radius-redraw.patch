@@ -3,8 +3,8 @@ stubs, so a surface's rounded-corner state changes without ever
 triggering a redraw -- the old corners linger on screen until something
 else forces a repaint. Force a redraw on both set and unset so corner
 radius changes actually render immediately. Confirmed still needed
-against 1.5.0 upstream (unrelated to the LayerHookId fix that did land
-upstream in ffeda337).
+against 1.12.0 upstream (the handlers remain no-op stubs; unrelated to
+the LayerHookId fix that landed upstream in ffeda337).
 
 --- a/src/wayland/handlers/corner_radius.rs	2026-07-23 16:45:03.163699569 +0300
 +++ b/src/wayland/handlers/corner_radius.rs	2026-07-23 16:45:03.164591943 +0300

@@ -1,39 +1,40 @@
 # PINS - Void_Linux_Cosmic
 
 Upstream of record: [`pop-os/cosmic-epoch`](https://github.com/pop-os/cosmic-epoch)
-Tracked epoch: `1.11.0` (`epoch-1.11.0`)
+Tracked epoch: `1.12.0` (`epoch-1.12.0`)
 
 | package | version | checksum |
 | --- | --- | --- |
-| cosmic-applets | 1.11.0 | d2ad09b72a2dcba2a17f12e557f0e21dc60171eefa54390e4b67bb058f9180e2 |
-| cosmic-applibrary | 1.11.0 | 9ce3f012af1f885b0a99c589e77803c8d7fb76cba7a7202030cae19f1ac2dd55 |
-| cosmic-bg | 1.11.0 | 00e0874b82877378be9cb305139e626f3cd5ef01ad7a1a517de826086adc2652 |
-| cosmic-comp | 1.11.0 | c07778440f25e909358a37f293ddf403a28a153b02eedb30b61b846a7142ba60 |
-| cosmic-desktop-full | 1.11.0 |  |
-| cosmic-desktop-minimal | 1.11.0 |  |
-| cosmic-edit | 1.11.0 | aff1a305a4e7182ae1c360ceac43eff60ba32dc388f872f3ec04624677a6a290 |
-| cosmic-files | 1.11.0 | ceeea09a6e249192a8e439d416f20391e923cb75c09922297ff9e6b9926e8eb7 |
-| cosmic-greeter | 1.11.0 | f31c5bac8e50ed5df75cb7d07fb8167e7835dc22b3438a48c8c1f27e7de36e48 |
-| cosmic-icons | 1.11.0 | 1cbe6ca6ad3743a26b84ab17d3f7b8e5a885fcbcbb2d071ff0b74bccb5b44a53 |
-| cosmic-idle | 1.11.0 | 683290f2a67a63fd553f654a34756cbfdcc41b2d2141b79850c58c16643dc63a |
-| cosmic-launcher | 1.11.0 | 82a510d7d472c68cdd1137363704c1f6a91b37de4f48e5a1f844242de79f941d |
-| cosmic-monitor | 1.11.0 | c63aef9814982fd6dd1a0527c83bbe29c015154dee32a1ac9ce8f84290afd52b |
-| cosmic-notifications | 1.11.0 | 1874d0b5d67a0c6f1c1415f36a094faaac9c82f3ddf4eeb5061c516d778598c8 |
-| cosmic-osd | 1.11.0 | 98f049d10e9746ae9751d10d556eff73b7270d7d99861445ab9171bd140ba416 |
-| cosmic-osk | 1.11.0 | bdb94386f451e672c2512ddb65bd0c8691921d5488595d0988fd935ce7e43bb6 |
-| cosmic-panel | 1.11.0 | ef0de256580e1f1600c5a662179862976ba0b8475b45e99e9eb2713bed8e1007 |
-| cosmic-player | 1.11.0 | 25a9edfdaaa0b6b46a03315d1cae0b7590e2827e4172801688db4b7a2ff96f1f |
-| cosmic-randr | 1.11.0 | cd04841b780ad13d407a0a3740f827b3fc214dfc198b114d6a83524c2a0ca96e |
-| cosmic-screenshot | 1.11.0 | 0bf658bda69ce67113d58d1ad5d32126218095194cc51f69c27b8d6399962af7 |
-| cosmic-session | 1.11.0 | 0c3d3e1f0ef534a063621932cdcc15c8af258df5c12ce6023615dc33222ebca5 |
-| cosmic-settings-daemon | 1.11.0 | 1cc494c028a59a0356547c834421495da326622f837221726c15fceb14f3f9f0 |
-| cosmic-settings | 1.11.0 | 213459e770dc899da7f9d47557b7d3e4e27e1debb8d7af590995bd0f63da0a5e |
-| cosmic-sound-theme | 1.11.0 | b523afe23c4b5bb58261156564b7527a1f719bc9b9917f9c6bd3c763d823291c |
-| cosmic-store | 1.11.0 | d8c95307e4a865ab4681a0be86fea98f82fb052ecc7bcea98fad2b8165c34e83 |
-| cosmic-term | 1.11.0 | 455cdc42e8f4a5a00a033a38f65341bf1b1af621cc7d01a78da0ee2f9177a09c |
-| cosmic-viewer | 1.11.0 | 9143d8fa1f5e88144b9ab44ebb2f9fee73498fece4a68dda7492866a2cecd691 |
-| cosmic-wallpapers | 1.11.0 | 3bc7580caabef7e42c161180bc1a27095962c377acbde7ec0ee4d8da130e7857 |
-| cosmic-workspaces-epoch | 1.11.0 | 4dad3cd1fffe5b377c84948598c666493e5a053e6e1105a958f20a73bea92eab |
-| libcosmic | 1.11.0 | 3e53163e2c1d92ea2403ec25f3d377539c542badab9d02e8adbc3efd7b9a02cb |
-| pop-launcher | 1.2.7 | 5c36c3304c48c047b5b6a1ae645f0ceb44447aec82db862fb93be6184af3fdc7 |
-| xdg-desktop-portal-cosmic | 1.11.0 | 5befa4beda6ee231ebaa553b3db53d794500b5646de385fd1f576a7406242f16 |
+| cosmic-applets | 1.12.0 | 4aeceb0da95c1a08fc4e84d5433e4d7899d07082e95faa7f2e8b32f46b025012 |
+| cosmic-applibrary | 1.12.0 | effa9de263dd882ca02b5748a9ec852f53cf2ea34ae4bc97755b2a1fe85d57fc |
+| cosmic-bg | 1.12.0 | bd4e423c95671e2c8aaa26ad41d74146272dc6e5d73b6b520e1d98c6e1ff36f6 |
+| cosmic-comp | 1.12.0 | 09a9521fdb3622e68063031ae9738a93db5193f52b238fdf7274090682b5d695 |
+| cosmic-desktop-full | 1.12.0 |  |
+| cosmic-desktop-minimal | 1.12.0 |  |
+| cosmic-edit | 1.12.0 | 73a2dc3b63440a1ff326632b970236dadab59eefa79522a5d332d659e1d4900d |
+| cosmic-files | 1.12.0 | 14c8d674d4f2b4f15eb3f02b92cd45144feb02bd370ea168f9259fb4e3a137a7 |
+| cosmic-greeter | 1.12.0 | 516c69bac82cbd5747cf8676624313d83358e205d8099085216f7add7ab2d785 |
+| cosmic-icons | 1.12.0 | 0017b6eecac789496e59f9a4786f2d332ee1f040ba4a71a9116e4be0879f23c4 |
+| cosmic-idle | 1.12.0 | 894a3934d37f0041d33756af8fae73f0abad40b9174d40b2af13ead7ab916b64 |
+| cosmic-launcher | 1.12.0 | 11f437c5c30181efa6289e9acbfad344fbd844d3803a6ec8bc13a42f7e32e74f |
+| cosmic-monitor | 1.12.0 | 48341c2b17216b7dbd084cb3b09ad0665f60b65856548a9aff7755834500cd4d |
+| cosmic-notifications | 1.12.0 | 67d8d569a147bdc6e5e62056fdb075e63f27a1c091e16157bf05a63691ce84be |
+| cosmic-osd | 1.12.0 | d4285833dad6bd7ce273b79a92c6af6d3920a6607a3f6e17dc51d7ca8ecadd52 |
+| cosmic-osk | 1.12.0 | bca637910ecd77ede3a82c48ad6f9447ed17d179626daec6ebeec8d54e13a5e1 |
+| cosmic-panel | 1.12.0 | 31af1d7001e7b412cb5df70305da499547ebcd7f0d2d52906f9d9b790a72afc7 |
+| cosmic-player | 1.12.0 | dce7745d3109ee911f2e802d592fc86f32065f66eb67c6e8791ec8e3878efae8 |
+| cosmic-randr | 1.12.0 | ad235437a6e8813a581d4163a8461655208b2c47ff808a01241aa957f051f016 |
+| cosmic-screenshot | 1.12.0 | 096f72fd4c361e778d5e22118485883c84e1fe42af435ced4bfdc25f5ea2b7eb |
+| cosmic-session | 1.12.0 | b193591595716052a77c8b3620c31bc447725394ce4a78ebcd43ca630a51006e |
+| cosmic-settings-daemon | 1.12.0 | 78307226db5e1c99e638cc2be104380ecfc6c27cf1fdaf325f92f3ea8e65dce7 |
+| cosmic-settings | 1.12.0 | 801712c5394369d91a3386a3ff9473c5c96f5ac5a6a9eefaa79ac39fa11a9d65 |
+| cosmic-sound-theme | 1.12.0 | c221d30987048ffad06f5d1468c2b2290eb47f3be787556e5873ce0623085b65 |
+| cosmic-store-flatpak | 1.12.0 | edacee33e7a0e9d111fc9d200048c044fbfe37676434e90c6330ef32ec967252 |
+| cosmic-store | 1.12.0 | edacee33e7a0e9d111fc9d200048c044fbfe37676434e90c6330ef32ec967252 |
+| cosmic-term | 1.12.0 | 7c06ccf7231056c3445d16fa6d3b5c4f9de59c1a06225dc2989b1065527ccae4 |
+| cosmic-viewer | 1.12.0 | e6c3f6f5682d96d20289f008fee2874ef6c348cc0f9add531eb44ea3fec92038 |
+| cosmic-wallpapers | 1.12.0 | 3d871f1561ed9e1f2239c770a3aefb1c5399eaf2afcb6a7faf756c2f8cf3ea69 |
+| cosmic-workspaces-epoch | 1.12.0 | 853db058e4285ea85ca39d82a72a31d90fcc72de663ac1154db851b9cb2ccb19 |
+| libcosmic | 1.12.0 | c056e4aa175fc49519bb8fed6fb697c9ff07133953e0aa91e3590fdf03e03112 |
+| pop-launcher | 1.2.7 | 2d3a8d31b374db5661062623bc86d64ea9b09d28aff65f8f4cd71f44dd74c941 |
+| xdg-desktop-portal-cosmic | 1.12.0 | 0d858c7e4402217b22c766df0d0df347015d5dbf0d6e1f5ad36e619db64cc5dd |
