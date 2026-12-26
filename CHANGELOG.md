@@ -23,6 +23,24 @@ Tracking a new upstream epoch is `tools/sync-upstream.sh`; see
 `docs/UPSTREAM.md` for the full release procedure and the special cases
 (commit-pinned `libcosmic`, `pop-launcher`'s own version, the meta packages).
 
+## Non-COSMIC leftovers removed from the served index — 2026-12-26
+
+The four non-COSMIC package names carried in `x86_64-repodata` since
+`epoch-1.11.0-r9` — `discover-6.7.5_12`, `gnome-software-50.2_8`,
+`gnome-software-devel-50.2_8`, and the `just-1.58.0_1` build tool — were moved
+from the repository root into `archive/` with their `.sig2` files (4 packages +
+4 signatures). They were stale builds from the separate store projects that
+entered when the r9 publish staged the shared build output; no COSMIC package
+depends on them and none is built from this repository's `srcpkgs/`.
+
+`x86_64-repodata` was rebuilt from the 33 COSMIC packages alone and re-signed
+with the unchanged repository key (DER sha256 `83ffd154…`); the new index
+sha256 is `348a8f4a…` and it has 33 entries. The repository root now holds
+exactly those 33 packages and 33 signatures; `archive/` holds 96 superseded
+builds and 96 signatures. The `epoch-1.12.0` tag and its rollback GitHub
+Release are unchanged (that release still carries the tag's original 37-entry
+index, `cb87b03f…`); the live index is still COSMIC `1.12.0`.
+
 ## Superseded package archive — 2026-12-26
 
 Moved the 184 repository-root files not advertised by the `epoch-1.12.0`

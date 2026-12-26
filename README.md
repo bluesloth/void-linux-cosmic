@@ -190,7 +190,8 @@ that tag, `x86_64-repodata.sha256`, a full `SHA256SUMS` manifest, and
 See [docs/ROLLBACK.md](docs/ROLLBACK.md) for verification and restore steps.
 GitHub Pages continues to serve the current `epoch-1.12.0` index; the release
 archives do not by themselves change the served repository. Superseded builds
-are retained under [`archive/`](archive/README.md), outside the live index.
+and removed non-COSMIC leftovers are retained under
+[`archive/`](archive/README.md), outside the live index.
 
 ## Identity
 

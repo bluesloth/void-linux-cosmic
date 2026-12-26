@@ -38,9 +38,14 @@ cp SHA256SUMS /tmp/cosmic-epoch-1.12.0/
 
 Superseded builds are stored under `archive/` in the current `main` tree and
 are not referenced by the live root `x86_64-repodata`. They are kept for
-reference and manual downloads only; XBPS ignores that directory. When
-restoring from a tag, the `git checkout` below pulls the tag's package files
-back to the repository root; any copies under `archive/` are left untouched.
+reference and manual downloads only; XBPS ignores that directory. Since
+2026-12-26 it also holds the four non-COSMIC leftovers removed from the served
+index (`discover-6.7.5_12`, `gnome-software-50.2_8`,
+`gnome-software-devel-50.2_8`, `just-1.58.0_1`). When restoring from a tag, the
+`git checkout` below pulls the tag's package files back to the repository
+root; any copies under `archive/` are left untouched. The `epoch-1.12.0` tag
+predates this cleanup, so restoring it also brings back the tag's original
+37-entry signed index (`cb87b03f…`).
 
 ## Restore the served repository
 
