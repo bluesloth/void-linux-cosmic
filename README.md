@@ -1,5 +1,13 @@
 # Void_Linux_Cosmic
 
+> **AI assistance notice:** This repository was created and is maintained with
+> substantial assistance from AI coding agents (large language models) under
+> human direction. This applies to its packaging templates, patches, helper
+> scripts, tooling, documentation, commit messages, and release materials.
+> Upstream sources remain the work of their original authors under their own
+> licenses. AI-assisted content is provided "as is", without warranty of any
+> kind; review it before relying on it. See [AI-NOTICE.md](AI-NOTICE.md).
+
 Packaging sources for the [COSMIC](https://github.com/pop-os/cosmic-epoch)
 desktop on Void Linux: the `xbps-src` templates for the whole COSMIC set, plus
 tooling to track upstream and to build.

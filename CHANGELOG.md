@@ -23,6 +23,16 @@ Tracking a new upstream epoch is `tools/sync-upstream.sh`; see
 `docs/UPSTREAM.md` for the full release procedure and the special cases
 (commit-pinned `libcosmic`, `pop-launcher`'s own version, the meta packages).
 
+## AI assistance notice — 2026-12-26
+
+Added a prominent AI assistance disclosure to the top of `README.md` and
+`AI-NOTICE.md`: the repository was created and is maintained with substantial
+assistance from AI coding agents (large language models) under human
+direction, covering templates, patches, helper scripts, tooling,
+documentation, commit messages, and release materials. Upstream sources
+remain the work of their original authors under their own licenses. No
+package, signature, index, tag, or release asset changed.
+
 ## Publish guard against non-template packages — 2026-12-26
 
 The non-COSMIC leftovers had entered the repository through `tools/publish.sh`
