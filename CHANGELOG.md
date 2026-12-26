@@ -23,6 +23,23 @@ Tracking a new upstream epoch is `tools/sync-upstream.sh`; see
 `docs/UPSTREAM.md` for the full release procedure and the special cases
 (commit-pinned `libcosmic`, `pop-launcher`'s own version, the meta packages).
 
+## Rollback release archives — 2026-12-26
+
+Published GitHub Releases for the final snapshots of `epoch-1.10.0`,
+`epoch-1.11.0` (revision `r12`), and `epoch-1.12.0` so an earlier epoch can be
+restored if needed:
+
+- `epoch-1.10.0` — initial 1.10 snapshot
+- `epoch-1.11.0-r12` — final 1.11 snapshot (not the initial `epoch-1.11.0`
+  tag, which had known gaps in `cosmic-desktop-minimal` and `cosmic-store`)
+- `epoch-1.12.0` — current release, marked Latest
+
+Each release attaches the exact signed `x86_64-repodata` from its tag,
+`x86_64-repodata.sha256`, a `SHA256SUMS` manifest for the tag's
+repository-root files, and `ROLLBACK.md` with verification and restore steps.
+No served files, tags, or branch commits changed; the live index remains
+`epoch-1.12.0`. See `docs/ROLLBACK.md`.
+
 ## epoch-1.12.0 — 2026-12-25
 
 Tracking upstream COSMIC **`epoch-1.12.0`**.

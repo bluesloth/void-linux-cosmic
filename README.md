@@ -173,6 +173,21 @@ on the remote, so re-runs are idempotent. Run it without `--push` to commit and
 tag locally first, and with `--dry-run` to preview. See `CHANGELOG.md` for the
 release history.
 
+## Rollback releases
+
+Final snapshots of earlier epochs are archived as GitHub Releases attached to
+their existing tags. Each release carries the signed `x86_64-repodata` from
+that tag, `x86_64-repodata.sha256`, a full `SHA256SUMS` manifest, and
+`ROLLBACK.md`:
+
+- [COSMIC epoch 1.10.0](https://github.com/bluesloth/void-linux-cosmic/releases/tag/epoch-1.10.0)
+- [COSMIC epoch 1.11.0 (r12)](https://github.com/bluesloth/void-linux-cosmic/releases/tag/epoch-1.11.0-r12) — final 1.11 snapshot; use this tag, not the initial `epoch-1.11.0` tag
+- [COSMIC epoch 1.12.0](https://github.com/bluesloth/void-linux-cosmic/releases/tag/epoch-1.12.0) — current
+
+See [docs/ROLLBACK.md](docs/ROLLBACK.md) for verification and restore steps.
+GitHub Pages continues to serve the current `epoch-1.12.0` index; the release
+archives do not by themselves change the served repository.
+
 ## Identity
 
 Every template declares the same canonical maintainer:
