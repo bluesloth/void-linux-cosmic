@@ -7,7 +7,9 @@ tooling to track upstream and to build.
 This repository is both the **source** and the **published** home. It holds
 the `xbps-src` templates above, and at its root the built `.xbps` packages and
 the signed `<arch>-repodata` index that the installer consumes, served over
-GitHub Pages at <https://bluesloth.github.io/void-linux-cosmic/>.
+GitHub Pages at <https://bluesloth.github.io/void-linux-cosmic/>. Superseded
+package builds are kept under [`archive/`](archive/README.md) and are not
+referenced by the live index.
 
 ## Layout
 
@@ -28,7 +30,8 @@ docs/UPSTREAM.md    the tracking model and release procedure
 PINS.md             the tracked epoch and per-template checksums
 CHANGELOG.md        release history (tagged `epoch-<X.Y.Z>`)
 *.xbps, *.sig2,
-<arch>-repodata     the built binary repo, served from the repository root
+<arch>-repodata     the active built binary repo, served from the repository root
+archive/            superseded package builds and signatures (not indexed)
 ```
 
 ## Installing (end user, on an existing Void install)
@@ -186,7 +189,8 @@ that tag, `x86_64-repodata.sha256`, a full `SHA256SUMS` manifest, and
 
 See [docs/ROLLBACK.md](docs/ROLLBACK.md) for verification and restore steps.
 GitHub Pages continues to serve the current `epoch-1.12.0` index; the release
-archives do not by themselves change the served repository.
+archives do not by themselves change the served repository. Superseded builds
+are retained under [`archive/`](archive/README.md), outside the live index.
 
 ## Identity
 

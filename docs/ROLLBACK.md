@@ -34,6 +34,14 @@ cp SHA256SUMS /tmp/cosmic-epoch-1.12.0/
 (cd /tmp/cosmic-epoch-1.12.0 && sha256sum -c SHA256SUMS)
 ```
 
+## Archive folder
+
+Superseded builds are stored under `archive/` in the current `main` tree and
+are not referenced by the live root `x86_64-repodata`. They are kept for
+reference and manual downloads only; XBPS ignores that directory. When
+restoring from a tag, the `git checkout` below pulls the tag's package files
+back to the repository root; any copies under `archive/` are left untouched.
+
 ## Restore the served repository
 
 GitHub Pages serves `https://bluesloth.github.io/void-linux-cosmic/` from the

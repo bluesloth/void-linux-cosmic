@@ -23,6 +23,18 @@ Tracking a new upstream epoch is `tools/sync-upstream.sh`; see
 `docs/UPSTREAM.md` for the full release procedure and the special cases
 (commit-pinned `libcosmic`, `pop-launcher`'s own version, the meta packages).
 
+## Superseded package archive — 2026-12-26
+
+Moved the 184 repository-root files not advertised by the `epoch-1.12.0`
+`x86_64-repodata` into `archive/`: 92 superseded `.x86_64.xbps` builds and
+their 92 `.sig2` signatures (the `1.10.0` and `1.11.0` COSMIC builds, earlier
+`cosmic-store` revisions, and earlier `discover`/`gnome-software` builds).
+The repository root now contains exactly the 37 `.x86_64.xbps` packages
+advertised by the signed index plus their signatures. The signed index
+(`cb87b03f…`) is byte-identical; no package, tag, or release asset changed.
+XBPS ignores `archive/` because it only reads `x86_64-repodata` at the root;
+old tags and the rollback GitHub Releases retain the full epoch snapshots.
+
 ## Rollback release archives — 2026-12-26
 
 Published GitHub Releases for the final snapshots of `epoch-1.10.0`,
