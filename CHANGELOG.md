@@ -23,6 +23,24 @@ Tracking a new upstream epoch is `tools/sync-upstream.sh`; see
 `docs/UPSTREAM.md` for the full release procedure and the special cases
 (commit-pinned `libcosmic`, `pop-launcher`'s own version, the meta packages).
 
+## Publish guard against non-template packages — 2026-12-26
+
+The non-COSMIC leftovers had entered the repository through `tools/publish.sh`
+because it staged every `*.x86_64.xbps` in the supplied build directory: the
+`epoch-1.11.0-r9` publish pointed at a shared `void-packages` output directory
+that also held Discover, GNOME Software and `just` builds.
+
+`tools/publish.sh` now derives an allowlist from `srcpkgs/*/template`
+(`tools/template-packages.sh`, including `subpackages`): non-template builds
+are ignored with a warning, only the newest build of each template package is
+signed/indexed/copied to the root, and the index is rebuilt from scratch when
+signing. The new `tools/check-repo.sh` verifies that the root `.xbps` files,
+`.sig2` files and `x86_64-repodata` entries match the templates exactly; it
+runs before every publish commit, in the `repo-guard` GitHub Actions workflow,
+and in the local pre-commit/pre-push hooks. `publish.sh` also runs
+`tools/check-maintainer.sh` as a pre-flight. The archive and older tags are
+unchanged.
+
 ## Non-COSMIC leftovers removed from the served index — 2026-12-26
 
 The four non-COSMIC package names carried in `x86_64-repodata` since

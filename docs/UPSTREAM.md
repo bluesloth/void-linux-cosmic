@@ -139,11 +139,14 @@ tools/publish.sh --from DIR --privkey KEY --push   # ...and push
 ```
 
 `tools/publish.sh` signs the packages and the index with `xbps-rindex`, copies
-the `.xbps` / `.sig2` files and the `<arch>-repodata` index into the repository
-root, commits them, and tags the release from the tracked epoch
-(`epoch-<X.Y.Z>`, or `-r2`, `-r3`, … within the same epoch). Update
-`CHANGELOG.md` as part of the release. Run without `--push` to commit and tag
-locally, or with `--dry-run` to preview.
+the newest build of each package defined by `srcpkgs/*/template` plus its
+`.sig2` file and the `<arch>-repodata` index into the repository root, verifies
+the result with `tools/check-repo.sh`, commits them, and tags the release from
+the tracked epoch (`epoch-<X.Y.Z>`, or `-r2`, `-r3`, … within the same epoch).
+Non-template packages in a shared build directory are ignored with a warning;
+`tools/check-repo.sh` fails if the root files or index do not match the
+templates exactly. Update `CHANGELOG.md` as part of the release. Run without
+`--push` to commit and tag locally, or with `--dry-run` to preview.
 
 ## Where the pieces live
 

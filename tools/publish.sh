@@ -14,8 +14,12 @@
 #
 # `--from DIR` must be the complete, already-signed package set for the repo
 # (all the *.x86_64.xbps you intend to serve, plus a fresh <arch>-repodata).
-# Superseded builds may stay in that directory: the index always advertises
-# the newest build of each package name (see "the index add list" below).
+# Only packages defined by this repository's srcpkgs/*/template files are
+# accepted; unrelated builds in a shared build directory are ignored with a
+# warning.  Superseded builds of our own packages may stay in DIR, but only
+# the newest build of each package is staged and advertised in the index (see
+# "the index add list" below).  tools/check-repo.sh verifies the final root,
+# signatures and index before anything is committed.
 # `--build` runs tools/build-and-stage.sh first and stages what it produced.
 #
 # Options:
@@ -73,6 +77,10 @@ cd "$root"
 [ -d .git ] || die "$root is not a git checkout"
 [ -f PINS.md ] || die "PINS.md not found — wrong directory?"
 
+# --- pre-flight: carried templates must be publishable ----------------------
+[ -f tools/check-maintainer.sh ] || die "tools/check-maintainer.sh not found"
+sh tools/check-maintainer.sh >/dev/null || die "check-maintainer.sh failed"
+
 # --- the tracked epoch ------------------------------------------------------
 epoch=$(sed -n 's/^Tracked epoch: `\([0-9][0-9.]*\)`.*/\1/p' PINS.md | head -n1)
 [ -n "$epoch" ] || epoch=$(sed -n 's/^version=//p' srcpkgs/cosmic-session/template 2>/dev/null | head -n1)
@@ -92,20 +100,42 @@ fi
 
 pkgs=$(find "$from" -maxdepth 1 -name "*.$arch.xbps" -print 2>/dev/null | sort)
 [ -n "$pkgs" ] || die "no *.$arch.xbps in $from"
-npkg=$(printf '%s\n' "$pkgs" | wc -l | tr -d ' ')
+
+# --- template package allowlist ---------------------------------------------
+# The served repo is exactly this repository's own packages.  A shared
+# void-packages hostdir/binpkgs can contain builds from other projects (the
+# Discover/GNOME store repos, build tools such as just, ...).  Those must never
+# be signed, indexed, or copied into this repository's root.
+tpl_list=$(sh tools/template-packages.sh) || die "could not list packages from srcpkgs/*/template"
+[ -n "$tpl_list" ] || die "no packages found in srcpkgs/*/template"
+allowed_names=" $(printf '%s\n' "$tpl_list" | awk '{print $1}' | tr '\n' ' ')"
+allowed_pkgs=""
+unknown=""
+for f in $pkgs; do
+    b=${f##*/}
+    b=${b%."$arch".xbps}
+    n=${b%-*}
+    case "$allowed_names" in
+        *" $n "*) allowed_pkgs="$allowed_pkgs $f" ;;
+        *)        unknown="$unknown $b" ;;
+    esac
+done
+if [ -n "$unknown" ]; then
+    printf 'publish: ignoring non-template package(s) in %s:%s\n' "$from" "$unknown" >&2
+fi
+[ -n "$allowed_pkgs" ] || die "no packages from srcpkgs/*/template found in $from"
 
 # --- the index add list -----------------------------------------------------
-# xbps-rindex -a is LAST-WINS for a given pkgname and $pkgs is lexically
+# xbps-rindex -a is LAST-WINS for a given pkgname and the list is lexically
 # sorted, so a stage holding both cosmic-store-1.11.0_9 and -1.11.0_10 adds
 # _10 first and _9 last: the index then advertises _9 while the repo serves
 # _10. epoch-1.11.0-r5 published exactly that (single-digit revisions had
 # always happened to sort in build order, so the trap only appeared at _10).
 # The index is keyed by pkgname and only ever advertises ONE build per name,
-# so add the NEWEST build of each name. Superseded files still get copied to
-# the repo root below (build numbers are not pruned) — they simply stay out
-# of the index, as they always have.
+# so add the NEWEST build of each allowed name.  Root staging below copies
+# only that advertised/newest set; superseded builds stay in DIR.
 idx_names=""
-for f in $pkgs; do
+for f in $allowed_pkgs; do
     b=${f##*/}
     b=${b%."$arch".xbps}
     n=${b%-*}
@@ -115,7 +145,7 @@ idx_pkgs=""
 idx_note=""
 for n in $idx_names; do
     best=""; bestver=""; last=""
-    for f in $pkgs; do
+    for f in $allowed_pkgs; do
         b=${f##*/}
         b=${b%."$arch".xbps}
         [ "${b%-*}" = "$n" ] || continue
@@ -134,6 +164,29 @@ for n in $idx_names; do
     fi
 done
 [ -n "$idx_pkgs" ] || die "could not resolve any package for the index"
+
+# The chosen newest build of every template package must match the template's
+# version/revision, and every template must have a build in this stage.
+selected=""
+for f in $idx_pkgs; do
+    b=${f##*/}
+    b=${b%."$arch".xbps}
+    selected="$selected $b"
+done
+mismatch=$(printf '%s\n' "$tpl_list" | awk -v sel=" $selected " '
+    BEGIN { n = split(sel, a, " "); for (i = 1; i <= n; i++) if (a[i] != "") got[a[i]] = 1 }
+    {
+        want = $2
+        if (!(want in got)) print "  missing build: " want
+        seen[want] = 1
+    }
+    END {
+        for (g in got) if (!(g in seen)) print "  not in templates: " g
+    }
+')
+[ -z "$mismatch" ] || die "stage does not match srcpkgs/*/template versions:
+$mismatch"
+nsel=$(printf '%s\n' $selected | wc -l | tr -d ' ')
 
 # --- resolve the next release tag (counting only tags on the remote) --------
 if [ -z "$tag" ]; then
@@ -156,12 +209,12 @@ if [ -z "$tag" ]; then
 fi
 
 printf 'publish: epoch %s -> tag %s (%s package(s) from %s)\n' \
-    "$epoch" "$tag" "$npkg" "$from"
+    "$epoch" "$tag" "$nsel" "$from"
 
 # --- sign (optional) --------------------------------------------------------
 if [ -n "$privkey" ]; then
-    [ "$dry" = 1 ] || printf 'signing %s package(s)\n' "$npkg"
-    for f in $pkgs; do
+    [ "$dry" = 1 ] || printf 'signing %s package(s)\n' "$nsel"
+    for f in $idx_pkgs; do
         if [ "$resign" = 1 ] || [ ! -f "$f.sig2" ]; then
             # NB: --sign-pkg -f is broken on some xbps builds (unlinks the
             # .sig2, then fails to recreate it). Remove any stale signature
@@ -173,7 +226,10 @@ if [ -n "$privkey" ]; then
         printf '   would sign, regenerate and sign the %s index\n' "$arch"
     else
         printf 'regenerating the %s index from %s newest build(s)\n' \
-            "$arch" "$(printf '%s\n' $idx_names | wc -l | tr -d ' ')"
+            "$arch" "$nsel"
+        # Rebuild from scratch: an old index in DIR must not keep entries for
+        # packages that are no longer selected (or that never belonged here).
+        rm -f "$from/$arch-repodata"
         xbps-rindex -f -a $idx_pkgs >/dev/null
         xbps-rindex -s --privkey "$privkey" --signedby "$signedby" "$from" >/dev/null
     fi
@@ -184,18 +240,28 @@ fi
 
 idx="$from/$arch-repodata"
 [ "$dry" = 1 ] || [ -f "$idx" ] || die "no $arch-repodata in $from (build/sign first, or pass --privkey)"
+[ "$dry" = 1 ] || sh tools/check-repo.sh --index "$idx" >/dev/null \
+    || die "$arch-repodata does not match srcpkgs/*/template — refusing to stage it"
 
 # --- stage ------------------------------------------------------------------
 if [ "$dry" = 1 ]; then
-    printf '   would copy *.%s.xbps, *.sig2 and %s-repodata into %s/\n' "$arch" "$arch" "$root"
+    printf '   would copy the %s advertised package(s) + .sig2 and %s-repodata into %s/\n' "$nsel" "$arch" "$root"
     printf '   would commit with identity %s <%s> and tag %s\n' "$git_name" "$git_email" "$tag"
     if [ "$push" = 1 ]; then printf '   would push %s and the tag\n' "$branch"; fi
     exit 0
 fi
 
-cp -f "$from"/*."$arch".xbps "$root"/ || die "copy of .xbps into the repo root failed"
-cp -f "$from"/*."$arch".xbps.sig2 "$root"/ 2>/dev/null || die "copy of .sig2 into the repo root failed"
+# Stage only the newest build of each template package (the set the index
+# advertises).  Superseded builds stay in DIR; archive/ is for old snapshots.
+for f in $idx_pkgs; do
+    b=${f##*/}
+    cp -f "$f" "$root/$b" || die "copy of $b into the repo root failed"
+    [ -f "$f.sig2" ] || die "missing $b.sig2 (sign first, or pass --privkey)"
+    cp -f "$f.sig2" "$root/$b.sig2" || die "copy of $b.sig2 into the repo root failed"
+done
 cp -f "$idx" "$root/$arch-repodata" || die "copy of the index failed"
+
+tools/check-repo.sh || die "served repository failed tools/check-repo.sh — nothing committed"
 
 git add -A -- "*.$arch.xbps" "*.$arch.xbps.sig2" "$arch-repodata"
 

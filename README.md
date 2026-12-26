@@ -24,6 +24,8 @@ common/
 tools/
   sync-upstream.sh   track the upstream `epoch-X.Y.Z` releases
   check-maintainer.sh  fail if a non-canonical maintainer identity is present
+  check-repo.sh        fail if root packages/signatures/index do not match srcpkgs
+  template-packages.sh list the package allowlist from srcpkgs/*/template
   build-and-stage.sh   overlay onto a void-packages checkout and build
   publish.sh           sign, stage, commit, tag and push a release
 docs/UPSTREAM.md    the tracking model and release procedure
@@ -175,6 +177,14 @@ Releases are tagged from the tracked epoch: the first publish of an epoch is
 on the remote, so re-runs are idempotent. Run it without `--push` to commit and
 tag locally first, and with `--dry-run` to preview. See `CHANGELOG.md` for the
 release history.
+
+`tools/publish.sh` only accepts packages defined by this repository's
+`srcpkgs/*/template` files (via `tools/template-packages.sh`); unrelated builds
+in a shared `void-packages` output directory are ignored with a warning, and
+only the newest build of each template package is copied to the root. Before
+committing it runs `tools/check-repo.sh`, which requires the root `.xbps`
+files, `.sig2` files and `x86_64-repodata` index to match the templates
+exactly. The same guard runs in CI and in the local pre-commit/pre-push hooks.
 
 ## Rollback releases
 

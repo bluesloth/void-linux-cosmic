@@ -67,11 +67,9 @@ cat <<EOF
 Built. Packages are under:
   $XBPS_DISTDIR/hostdir/binpkgs/
 
-To publish, sign the packages and copy the .xbps / .sig2 files and the
-<arch>-repodata index into this repository's root (GitHub Pages serves them
-to the installer):
+To publish, use tools/publish.sh (it signs the packages + index, stages only
+the packages defined by this repository's srcpkgs/*/template files, verifies
+the result with tools/check-repo.sh, commits, tags and pushes):
 
-  xbps-rindex -d -a hostdir/binpkgs/<repo>/*.xbps
-  xbps-rindex --sign --signedby "Void Cosmic <noreply@github.com>" hostdir/binpkgs/<repo>
-  # copy .xbps / .sig2 / <arch>-repodata into this repo root, then commit + push
+  tools/publish.sh --from hostdir/binpkgs/<repo> --privkey KEY --push
 EOF
